@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQQ LEAPS Ladder Strategy Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            text-align: center;
+            border-left: 5px solid #ff7c43;
+        }
+        .flow-step {
+            background-color: #003f5c;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            flex-grow: 1;
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            color: #665191;
+            align-self: center;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black text-[#003f5c] mb-2">QQQ LEAPS Ladder Strategy</h1>
+            <p class="text-lg md:text-xl text-[#2f4b7c]">A "Buy the Dip" Approach for Long-Term Growth</p>
+        </header>
+
+        <section id="hypothesis" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">The Core Hypothesis: Betting on Recovery</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 mb-10">This strategy is built on the historical tendency of the QQQ to rise over a 3-4 month period. By buying long-term call options (LEAPS) during market dips, the goal is to capture significant profit as the market recovers.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div class="kpi-card">
+                        <p class="text-6xl font-extrabold text-[#d45087]">85%</p>
+                        <p class="text-lg text-gray-700 mt-2">Of quarters where QQQ moved up 5% or more.</p>
+                    </div>
+                    <div class="kpi-card">
+                        <p class="text-6xl font-extrabold text-[#f95d6a]">50%</p>
+                        <p class="text-lg text-gray-700 mt-2">Of quarters where QQQ saw a 10%+ upward move.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#003f5c]">Target Profit Goal</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="profitGoalChart"></canvas>
+                    </div>
+                    <p class="text-center text-gray-600 mt-4">The strategy aims for a 50% profit on each LEAPS trade, capitalizing on a 6% to 10% rally in QQQ.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategies" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">A Two-Pronged Approach to Entry</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-8 border-[#665191]">
+                    <h3 class="text-2xl font-bold mb-4 text-[#665191]">Strategy #1: The Standard Pullback</h3>
+                    <p class="text-gray-600 mb-4">Enter on minor pullbacks within an established bull market. This is the more frequent signal.</p>
+                    <ul class="space-y-2 list-disc list-inside text-gray-700">
+                        <li><span class="font-semibold">Entry:</span> QQQ gaps down at least -1%.</li>
+                        <li><span class="font-semibold">Condition:</span> QQQ must be above its 100-Day SMA.</li>
+                        <li><span class="font-semibold">Action:</span> Buy 1 Call Contract (60 Delta, 12mo Exp).</li>
+                        <li><span class="font-semibold">Frequency:</span> 53 trades in the last 5 years.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-8 border-[#d45087]">
+                    <h3 class="text-2xl font-bold mb-4 text-[#d45087]">Strategy #2: The Capitulation Day</h3>
+                    <p class="text-gray-600 mb-4">A more aggressive entry on rare, high-fear days, aiming for a larger position size.</p>
+                    <ul class="space-y-2 list-disc list-inside text-gray-700">
+                        <li><span class="font-semibold">Entry:</span> QQQ gaps down at least -2%.</li>
+                        <li><span class="font-semibold">Condition:</span> No other conditions.</li>
+                        <li><span class="font-semibold">Action:</span> Buy 2 Call Contracts (60 Delta, 12mo Exp).</li>
+                        <li><span class="font-semibold">Frequency:</span> 27 trades in the last 5 years.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="performance" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">Performance at a Glance</h2>
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-xl font-bold text-center mb-4 text-[#003f5c]">Key Performance Metrics Compared</h3>
+                <div class="chart-container h-96 md:h-[500px]">
+                    <canvas id="kpiComparisonChart"></canvas>
+                </div>
+                <p class="text-center text-gray-600 mt-4">While Strategy #2 has a higher average win, both strategies show remarkably high win rates and strong profit factors based on historical data.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#665191]">Strategy #1 Win Rate</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="winRate1Chart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4 text-[#d45087]">Strategy #2 Win Rate</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="winRate2Chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="flowchart" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">How the Strategy Works: A Flowchart</h2>
+            <div class="flex flex-col items-center">
+                <div class="flow-step w-full md:w-3/4 lg:w-1/2">
+                    <p class="font-bold text-lg">Market Open</p>
+                    <p>Identify QQQ Gap Down</p>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="w-full md:w-3/4 lg:w-1/2 flex flex-col md:flex-row gap-4">
+                    <div class="flow-step flex-1 border-2 border-[#d45087]">
+                        <p class="font-bold">Is Gap Down >= 2%?</p>
+                        <p class="text-sm">(Strategy #2)</p>
+                    </div>
+                    <div class="flow-step flex-1 border-2 border-[#665191]">
+                        <p class="font-bold">Is Gap Down >= 1%?</p>
+                        <p class="text-sm">(Strategy #1)</p>
+                    </div>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="w-full md:w-3/4 lg:w-1/2 flex flex-col md:flex-row gap-4">
+                    <div class="flow-step flex-1">
+                        <p class="font-bold">Action: Buy 2 Contracts</p>
+                    </div>
+                    <div class="flow-step flex-1">
+                        <p class="font-bold">Check: Is QQQ > 100 SMA?</p>
+                        <p class="text-sm">(If yes, proceed)</p>
+                    </div>
+                </div>
+                 <div class="flow-arrow">↓</div>
+                 <div class="flow-step w-full md:w-3/4 lg:w-1/2">
+                    <p class="font-bold text-lg">Manage Position</p>
+                    <p>Set a "Take Profit" alert at 50% gain. No stop loss is used.</p>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-step w-full md:w-3/4 lg:w-1/2 bg-[#ff7c43]">
+                    <p class="font-bold text-lg">Exit Trade</p>
+                    <p>Lock in profits and add to cash reserves.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="risk" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">Risk Management Framework</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-5xl text-center mb-3">⚠️</p>
+                    <h4 class="font-bold text-xl text-center mb-2">Potential for Total Loss</h4>
+                    <p class="text-gray-600 text-center">If QQQ doesn't recover in 12 months, the option can expire worthless.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-5xl text-center mb-3">💰</p>
+                    <h4 class="font-bold text-xl text-center mb-2">Capital Allocation</h4>
+                    <p class="text-gray-600 text-center">Only invest capital you are fully prepared to lose.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-5xl text-center mb-3">⚖️</p>
+                    <h4 class="font-bold text-xl text-center mb-2">Position Sizing</h4>
+                    <p class="text-gray-600 text-center">Limit active positions based on your account size and risk profile.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-5xl text-center mb-3">📉</p>
+                    <h4 class="font-bold text-xl text-center mb-2">Dollar-Cost Averaging</h4>
+                    <p class="text-gray-600 text-center">The strategy naturally averages down by design if the market continues to dip.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-5xl text-center mb-3">📈</p>
+                    <h4 class="font-bold text-xl text-center mb-2">Locking in Profits</h4>
+                    <p class="text-gray-600 text-center">The 50% profit target systematically converts gains into cash.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-5xl text-center mb-3">🌍</p>
+                    <h4 class="font-bold text-xl text-center mb-2">Macro Events</h4>
+                    <p class="text-gray-600 text-center">Be mindful of recessions or rate hike cycles that can cause prolonged bear markets.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pt-8 border-t border-gray-300">
+            <p class="text-sm text-gray-500">This infographic is for educational purposes only and does not constitute financial advice. Trading options involves significant risk. Past performance is not indicative of future results.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const chartTooltipCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('profitGoalChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Target Profit', 'Remaining Potential'],
+                datasets: [{
+                    data: [50, 50],
+                    backgroundColor: ['#ff7c43', '#003f5c'],
+                    borderColor: '#f0f4f8',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    ...chartTooltipCallback.plugins,
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('kpiComparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Total P&L ($)', 'Avg Win ($)', 'Avg Loss ($)', 'Max Drawdown ($)'],
+                datasets: [
+                    {
+                        label: 'Strategy #1',
+                        data: [88414, 1917, 4665, 9330],
+                        backgroundColor: '#665191',
+                    },
+                    {
+                        label: 'Strategy #2',
+                        data: [91928, 3779, 6328, 6328],
+                        backgroundColor: '#d45087',
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value / 1000 + 'k';
+                            }
+                        }
+                    }
+                },
+                ...chartTooltipCallback
+            }
+        });
+        
+        new Chart(document.getElementById('winRate1Chart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Wins', 'Losses'],
+                datasets: [{
+                    label: 'Win Rate',
+                    data: [96.2, 3.8],
+                    backgroundColor: ['#665191', '#e2e8f0'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    ...chartTooltipCallback.plugins,
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: '96.2% Win Rate',
+                        font: { size: 24, weight: 'bold' },
+                        color: '#665191',
+                        padding: { top: 10, bottom: 30 }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('winRate2Chart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Wins', 'Losses'],
+                datasets: [{
+                    label: 'Win Rate',
+                    data: [96.3, 3.7],
+                    backgroundColor: ['#d45087', '#e2e8f0'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    ...chartTooltipCallback.plugins,
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: '96.3% Win Rate',
+                        font: { size: 24, weight: 'bold' },
+                        color: '#d45087',
+                        padding: { top: 10, bottom: 30 }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
